@@ -1,0 +1,101 @@
+seo:
+  title: Ryan Allen CV | Payments Client Integrations
+  description: Ryan Allen's CV for client-facing payments roles, covering client API integrations, PSP partner relationships, payout and P&L reporting, and payment operations.
+  canonicalPath: /resume/payments
+  image:
+    src: /images/resume-photo.jpg
+    alt: Ryan Allen resume headshot.
+  keywords:
+    - Ryan Allen CV
+    - payments client integrations
+  noIndex: true
+  noFollow: true
+  schemaType: ProfilePage
+layout: corporate
+name: Ryan Allen
+headline: Client Integrations · Payments
+location: London, United Kingdom
+photo:
+  src: /images/resume-photo.jpg
+  alt: Headshot of Ryan Allen.
+  note: Existing resume headshot. Keep this as Ryan's real portrait unless he replaces it in the CMS.
+profile: Client-facing fintech professional with a developer's background. At payments startups I supported client API integrations, onboarding, and PSP partner relationships, and owned reconciliation and P&L reporting for a multi-million AUD account. I translate between clients, commercial teams, and engineers.
+contact:
+  - label: Email
+    value: ryan@rallen.dev
+    href: mailto:ryan@rallen.dev
+  - label: Website
+    value: rallen.dev
+    href: https://rallen.dev
+  - label: LinkedIn
+    value: linkedin.com/in/ryanallen98
+    href: https://www.linkedin.com/in/ryanallen98/
+  - label: GitHub
+    value: github.com/ryansallen98
+    href: https://github.com/ryansallen98
+  - label: Phone / WhatsApp
+    value: +44 746 466 4178
+    href: tel:+447464664178
+knowledge:
+  title: Payments Knowledge
+  items:
+    - label: Messaging standards
+      value: SWIFT MT103 / MT202, ISO 20022 (pain, pacs, camt)
+    - label: UK & EU rails
+      value: Faster Payments, CHAPS, Bacs, SEPA, SEPA Instant
+    - label: US & AU rails
+      value: ACH, Fedwire, RTP, NPP / PayID
+    - label: Identifiers
+      value: BIC, IBAN, sort code, BSB
+    - label: Operations
+      value: Settlement, reconciliation, KYC / KYB, disputes and failed payments
+skillPills:
+  - Client Relationships
+  - API Integrations
+  - Client Onboarding
+  - PSP Partners
+  - Rate Negotiation
+  - Reconciliation
+  - P&L Reporting
+  - Dashboards & Analytics
+  - TypeScript / Next.js
+education:
+  - school: The Ravensbourne School
+    qualification: Digital Television Production, BTEC Media
+    dates: 2010 - 2018
+experience:
+  - company: Thrice Agency
+    role: Senior Developer
+    location: Denver, USA · Remote
+    dates: Mar 2026 - Present
+    bullets:
+      - Stabilise and support AI/RevOps and SaaS products across multiple client projects in a fast-moving agency team.
+      - Built a working AI-assisted IT help desk prototype in one week for a large enterprise client, proving the true scope so the client could hold its vendor to the original quote; the rescue saved the client $1.7M.
+      - Built a home visit booking system inside HubSpot for a NYSE-listed US homebuilder, matching visits to available sales hosts across team calendars; now in daily use.
+      - Turn client and agency requirements into delivered product features, internal tools, and automations.
+  - company: Freelance / Independent
+    role: Web Designer & Developer
+    location: London, UK · Remote
+    dates: Mar 2025 - Mar 2026
+    bullets:
+      - Managed client relationships end to end, from scoping, proposals, and pricing through delivery and ongoing support.
+      - Delivered ecommerce builds with checkout customisation and payment gateway setup, alongside crypto UI, AI tools, and business systems.
+  - company: GatewayPay
+    role: Lead Developer
+    location: London, UK · Remote
+    dates: Jan 2024 - Mar 2025
+    bullets:
+      - Technical point of contact for client developers integrating GatewayPay's P2P payments API, from documentation and testing through go-live and live issues.
+      - Onboarded clients and supported PSP applications, including KYC / KYB documentation.
+      - Managed a multi-million AUD account, reconciling transactions against settlements and payouts and owning P&L reporting.
+      - Investigated failed, missing, and disputed payments with clients and PSP partners.
+      - Helped manage PSP partner relationships, including rate negotiations.
+      - Built internal and client-facing Next.js dashboards for payment reporting, analytics, and payouts.
+  - company: iCore
+    role: Lead Developer
+    location: London, UK · Remote
+    dates: Jan 2023 - Jul 2024
+    bullets:
+      - Built crypto payment flows and dashboards designed to reduce drop-off for paying users.
+      - Made wallet and payment language clear for users unfamiliar with crypto products.
+      - Combined development with account management and IT support as business needs changed.

@@ -1,11 +1,18 @@
 import seoFields from "./seoFields";
 
-const resume: CmsFile = {
-  name: "resume",
-  label: "Resume",
-  file: "src/data/general/resume.yml",
-  fields: [
+const resumeFields: CmsFile["fields"] = [
     seoFields,
+    {
+      name: "layout",
+      label: "Layout",
+      widget: "select",
+      options: [
+        { label: "Portfolio (photo, sidebar)", value: "portfolio" },
+        { label: "Corporate (plain, single column)", value: "corporate" },
+      ],
+      default: "portfolio",
+      required: false,
+    },
     { name: "name", label: "Name" },
     { name: "headline", label: "Headline" },
     { name: "location", label: "Location" },
@@ -43,6 +50,24 @@ const resume: CmsFile = {
       required: false,
     },
     {
+      name: "knowledge",
+      label: "Knowledge Block (sidebar)",
+      widget: "object",
+      required: false,
+      fields: [
+        { name: "title", label: "Section Title" },
+        {
+          name: "items",
+          label: "Items",
+          widget: "list",
+          fields: [
+            { name: "label", label: "Label" },
+            { name: "value", label: "Value" },
+          ],
+        },
+      ],
+    },
+    {
       name: "education",
       label: "Education",
       widget: "list",
@@ -71,7 +96,21 @@ const resume: CmsFile = {
         },
       ],
     },
-  ],
+ ];
+
+const resume: CmsFile = {
+  name: "resume",
+  label: "Resume",
+  file: "src/data/general/resume.yml",
+  fields: resumeFields,
+};
+
+// Unlisted variant tailored to client-facing payments roles. Served at /resume/payments.
+export const resumePayments: CmsFile = {
+  name: "resumePayments",
+  label: "Resume (Payments Client Roles)",
+  file: "src/data/general/resume-payments.yml",
+  fields: resumeFields,
 };
 
 export default resume;

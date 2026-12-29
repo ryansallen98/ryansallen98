@@ -1,0 +1,61 @@
+---
+import "../_resume.css";
+import Layout from "@layouts/BaseLayout.astro";
+import ResumeToolbar from "./ResumeToolbar.astro";
+import ResumeHeader from "./ResumeHeader.astro";
+import ResumeExperience from "./ResumeExperience.astro";
+import ResumeAdditionalInfo from "./ResumeAdditionalInfo.astro";
+import ResumeCorporate from "./ResumeCorporate.astro";
+import ResumeFooter from "./ResumeFooter.astro";
+import Button from "@components/ui/Button.astro";
+
+type Props = {
+  resume: any;
+  pdfHref: string;
+};
+
+const { resume, pdfHref } = Astro.props as Props;
+
+const title = `${resume.name} Resume`;
+const seo = resume.seo;
+---
+
+<Layout title={title} seo={seo} chrome={false}>
+  <div class="resume-background">
+    <div class="resume-pdf-fallback" data-resume-pdf-fallback data-resume-pdf-href={pdfHref} aria-hidden="true">
+      <div class="resume-pdf-fallback-card">
+        <p>This resume is designed for A4 viewing.</p>
+        <Button
+          as="a"
+          href={pdfHref}
+          variant="primary"
+          text="Open PDF version"
+          iconEnd="lucide:file-text"
+          class="min-h-11 px-6 py-3 text-xs"
+        />
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <ResumeToolbar />
+
+    <!-- A4 Paper -->
+    <article class="resume-paper">
+      {resume.layout === "corporate" ? (
+        <ResumeCorporate resume={resume} />
+      ) : (
+        <>
+          <ResumeHeader resume={resume} />
+          <div class="resume-body flex flex-row">
+            <ResumeExperience resume={resume} />
+            <ResumeAdditionalInfo resume={resume} />
+          </div>
+        </>
+      )}
+    </article>
+
+    <ResumeFooter />
+  </div>
+
+  <script src="@scripts/resume"></script>
+</Layout>

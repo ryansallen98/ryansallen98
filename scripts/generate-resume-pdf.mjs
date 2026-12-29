@@ -6,8 +6,10 @@ import { extname, join, normalize, resolve } from "node:path";
 import puppeteer from "puppeteer";
 
 const distDir = resolve("dist");
-const resumePath = "/resume/?html";
-const outputPath = join(distDir, "resume.pdf");
+const resumeVariants = [
+  { htmlFile: join("resume", "index.html"), path: "/resume/?html", output: "resume.pdf" },
+  { htmlFile: join("resume", "payments", "index.html"), path: "/resume/payments/?html", output: "resume-payments.pdf" },
+];
 const browserLaunchOptions = {
   args: ["--no-sandbox", "--disable-setuid-sandbox"],
 };
@@ -26,8 +28,10 @@ const mimeTypes = new Map([
   [".woff2", "font/woff2"],
 ]);
 
-if (!existsSync(join(distDir, "resume", "index.html"))) {
-  throw new Error("Missing dist/resume/index.html. Run astro build before generating the resume PDF.");
+for (const variant of resumeVariants) {
+  if (!existsSync(join(distDir, variant.htmlFile))) {
+    throw new Error(`Missing dist/${variant.htmlFile}. Run astro build before generating the resume PDF.`);
+  }
 }
 
 const isMissingChromeError = (error) =>
@@ -100,19 +104,23 @@ if (!address || typeof address === "string") {
 let browser;
 try {
   browser = await launchBrowser();
-  const page = await browser.newPage();
-  await page.emulateMediaType("print");
-  await page.goto(`http://127.0.0.1:${address.port}${resumePath}`, {
-    waitUntil: "networkidle0",
-  });
-  await page.evaluate(() => document.fonts.ready);
-  await page.pdf({
-    path: outputPath,
-    format: "A4",
-    printBackground: true,
-    preferCSSPageSize: true,
-  });
-  console.log(`Generated ${outputPath}`);
+  for (const variant of resumeVariants) {
+    const outputPath = join(distDir, variant.output);
+    const page = await browser.newPage();
+    await page.emulateMediaType("print");
+    await page.goto(`http://127.0.0.1:${address.port}${variant.path}`, {
+      waitUntil: "networkidle0",
+    });
+    await page.evaluate(() => document.fonts.ready);
+    await page.pdf({
+      path: outputPath,
+      format: "A4",
+      printBackground: true,
+      preferCSSPageSize: true,
+    });
+    await page.close();
+    console.log(`Generated ${outputPath}`);
+  }
 } finally {
   await browser?.close();
   await new Promise((resolveClose) => {

@@ -8,7 +8,7 @@ import meta from "./meta";
 import pricing from "./pricing";
 import policies from "./policies";
 import quote from "./quote";
-import resume from "./resume";
+import resume, { resumePayments } from "./resume";
 import services from "./services";
 import socials from "./socials";
 
@@ -29,6 +29,7 @@ const general: CmsCollection = {
     faqs,
     socials,
     resume,
+    resumePayments,
   ],
 };
 

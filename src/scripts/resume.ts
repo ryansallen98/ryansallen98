@@ -36,7 +36,8 @@ const updateResumePdfFallback = () => {
 };
 
 const redirectToPdfOnSmallInitialLoad = () => {
-  const { resumePaper } = getResumeLayoutElements();
+  const { resumePaper, fallback } = getResumeLayoutElements();
+  const pdfHref = fallback?.getAttribute("data-resume-pdf-href") ?? "/resume.pdf";
   const shouldBypassRedirect = new URLSearchParams(window.location.search).has(
     "html"
   );
@@ -46,7 +47,7 @@ const redirectToPdfOnSmallInitialLoad = () => {
     !shouldBypassRedirect &&
     window.innerWidth < resumePaper.getBoundingClientRect().width
   ) {
-    window.location.replace("/resume.pdf");
+    window.location.replace(pdfHref);
   }
 };
 

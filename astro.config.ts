@@ -23,8 +23,8 @@ export default defineConfig({
     icon(),
     sitemap({
       filter: (page) => {
-        const pathname = new URL(page).pathname; // Exclude admin pages from sitemap
-        return !pathname.startsWith("/admin");
+        const pathname = new URL(page).pathname; // Exclude admin pages and unlisted resume variants from sitemap
+        return !pathname.startsWith("/admin") && !/^\/resume\/.+/.test(pathname);
       },
     }),
   ],

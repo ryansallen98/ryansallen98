@@ -1,0 +1,103 @@
+---
+// Plain single-column A4 layout for corporate applications: no photo, one accent colour.
+type Resume = {
+  name: string;
+  headline: string;
+  location: string;
+  profile: string;
+  contact: { label: string; value: string; href?: string }[];
+  knowledge?: { title: string; items: { label: string; value: string }[] };
+  skillPills: string[];
+  education: { school: string; qualification: string; dates?: string }[];
+  experience: {
+    company: string;
+    role: string;
+    location?: string;
+    dates: string;
+    description?: string;
+    bullets: string[];
+  }[];
+};
+
+const { resume } = Astro.props as { resume: Resume };
+
+const headingClass =
+  "border-b border-[#0b2545]/30 pb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0b2545]";
+---
+
+<div class="flex h-full flex-col gap-4 bg-white px-14 py-11 text-[#1c1c1c]">
+  <header class="border-b-2 border-[#0b2545] pb-3">
+    <h1 class="text-3xl font-semibold tracking-wide text-[#0b2545]">{resume.name}</h1>
+    <p class="mt-0.5 text-sm text-[#1c1c1c]/75">{resume.headline} · {resume.location}</p>
+    <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-0.5 text-[10.5px] text-[#1c1c1c]/85">
+      {resume.contact.map((item) => (
+        <li>
+          {item.href ? <a href={item.href}>{item.value}</a> : item.value}
+        </li>
+      ))}
+    </ul>
+  </header>
+
+  <section>
+    <h2 class={headingClass}>Profile</h2>
+    <p class="mt-2 text-[11.5px] leading-relaxed">{resume.profile}</p>
+  </section>
+
+  <section>
+    <h2 class={headingClass}>Experience</h2>
+    <div class="mt-2 flex flex-col gap-3.5">
+      {resume.experience.map((item) => (
+        <div class="break-inside-avoid">
+          <div class="flex items-baseline justify-between gap-4">
+            <h3 class="text-[12.5px] font-semibold text-[#0b2545]">
+              {item.role}
+              <span class="font-normal text-[#1c1c1c]/80">
+                {" "}· {item.company}{item.location ? `, ${item.location}` : ""}
+              </span>
+            </h3>
+            <p class="whitespace-nowrap text-[10.5px] text-[#1c1c1c]/70">{item.dates}</p>
+          </div>
+          {item.description && (
+            <p class="mt-0.5 text-[11px] leading-snug text-[#1c1c1c]/75">{item.description}</p>
+          )}
+          <ul class="mt-1 list-disc pl-4 text-[11px] leading-snug marker:text-[#0b2545]">
+            {item.bullets.map((bullet) => (
+              <li class="mt-0.5">{bullet}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {resume.knowledge && resume.knowledge.items.length > 0 && (
+    <section>
+      <h2 class={headingClass}>{resume.knowledge.title}</h2>
+      <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 text-[11px] leading-snug">
+        {resume.knowledge.items.map((item) => (
+          <>
+            <dt class="font-semibold text-[#0b2545]">{item.label}</dt>
+            <dd>{item.value}</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+  )}
+
+  <section>
+    <h2 class={headingClass}>Skills</h2>
+    <p class="mt-2 text-[11px] leading-snug">{resume.skillPills.join(" · ")}</p>
+  </section>
+
+  <section>
+    <h2 class={headingClass}>Education</h2>
+    {resume.education.map((item) => (
+      <div class="mt-2 flex items-baseline justify-between gap-4 text-[11px]">
+        <p>
+          <span class="font-semibold text-[#0b2545]">{item.school}</span> · {item.qualification}
+        </p>
+        {item.dates && <p class="whitespace-nowrap text-[10.5px] text-[#1c1c1c]/70">{item.dates}</p>}
+      </div>
+    ))}
+  </section>
+</div>
